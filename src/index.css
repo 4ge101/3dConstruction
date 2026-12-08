@@ -1,0 +1,366 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --basalt: #111210;
+  --basalt-elevated: #171815;
+  --limestone: #f2ede4;
+  --limestone-muted: #e6dfd2;
+  --ink: #141512;
+  --ink-muted: #58544c;
+  --bronze: #b8844c;
+  --bronze-deep: #8c5720;
+  --bronze-bright: #d49f63;
+  --hairline-dark: rgba(242, 237, 228, 0.16);
+  --hairline-light: rgba(20, 21, 18, 0.16);
+  --ease-arch: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--basalt);
+  color: var(--limestone);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  background-color: var(--basalt);
+}
+
+/* =========================================================
+   SWISS ARCHITECTURAL MONOGRAPH FOLIOS
+   Sharp drafted geometry, chamfered 45-degree structural datum,
+   zero glassmorphism blur soup, intentional negative space.
+   ========================================================= */
+.folio-limestone {
+  position: relative;
+  background-color: rgba(242, 237, 228, 0.96);
+  color: var(--ink);
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
+  box-shadow: 0 26px 64px -28px rgba(0, 0, 0, 0.65);
+}
+
+.folio-basalt {
+  position: relative;
+  background-color: rgba(17, 18, 16, 0.93);
+  color: var(--limestone);
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
+  border-top: 1px solid rgba(242, 237, 228, 0.12);
+  border-right: 1px solid rgba(242, 237, 228, 0.08);
+  border-bottom: 1px solid rgba(242, 237, 228, 0.1);
+  box-shadow: 0 28px 68px -28px rgba(0, 0, 0, 0.82);
+}
+
+.folio-basalt-subtle {
+  position: relative;
+  background-color: rgba(17, 18, 16, 0.94);
+  color: var(--limestone);
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+  border: 1px solid var(--hairline-dark);
+}
+
+/* Architectural Title Display Typography */
+.font-editorial {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-feature-settings: 'liga' 1, 'kern' 1;
+}
+
+.font-tech {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================
+   DRAFTED ARCHITECTURAL CONTROLS (SHARP 2PX CORNERS, HAIRLINE)
+   ========================================================= */
+.btn-primary {
+  position: relative;
+  background-color: var(--limestone);
+  color: var(--ink);
+  border: 1px solid var(--limestone);
+  border-radius: 2px;
+  transition:
+    transform 280ms var(--ease-arch),
+    background-color 240ms var(--ease-arch),
+    border-color 240ms var(--ease-arch),
+    color 240ms var(--ease-arch);
+}
+
+.btn-primary:hover {
+  background-color: var(--bronze-bright);
+  border-color: var(--bronze-bright);
+  color: var(--basalt);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-dark {
+  position: relative;
+  background-color: var(--ink);
+  color: var(--limestone);
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  transition:
+    transform 280ms var(--ease-arch),
+    background-color 240ms var(--ease-arch);
+}
+
+.btn-dark:hover {
+  background-color: var(--bronze-deep);
+  border-color: var(--bronze-deep);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  position: relative;
+  background-color: rgba(17, 18, 16, 0.88);
+  color: var(--limestone);
+  border: 1px solid rgba(242, 237, 228, 0.22);
+  border-radius: 2px;
+  transition:
+    transform 280ms var(--ease-arch),
+    border-color 240ms var(--ease-arch),
+    background-color 240ms var(--ease-arch),
+    color 240ms var(--ease-arch);
+}
+
+.btn-outline:hover {
+  background-color: #1d1e1a;
+  border-color: var(--bronze-bright);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.btn-outline:active {
+  transform: translateY(0);
+}
+
+.btn-outline-light {
+  position: relative;
+  background-color: transparent;
+  color: var(--ink);
+  border: 1px solid rgba(20, 21, 18, 0.28);
+  border-radius: 2px;
+  transition:
+    transform 280ms var(--ease-arch),
+    border-color 240ms var(--ease-arch),
+    background-color 240ms var(--ease-arch),
+    color 240ms var(--ease-arch);
+}
+
+.btn-outline-light:hover {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--limestone);
+  transform: translateY(-1px);
+}
+
+.control-dock {
+  background-color: rgba(17, 18, 16, 0.9);
+  border: 1px solid rgba(242, 237, 228, 0.16);
+  border-radius: 2px;
+  box-shadow: 0 14px 32px -18px rgba(0, 0, 0, 0.88);
+}
+
+/* Smooth architectural row glide on hover */
+.row-interactive {
+  position: relative;
+  transition:
+    transform 300ms var(--ease-arch),
+    color 220ms ease;
+}
+
+.row-interactive:hover {
+  transform: translateX(5px);
+}
+
+/* Precision bronze underline sweep */
+.link-underline {
+  position: relative;
+}
+
+.link-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1.5px;
+  background-color: var(--bronze);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 320ms var(--ease-arch);
+}
+
+.link-underline:hover::after,
+.link-underline[data-active='true']::after {
+  transform: scaleX(1);
+}
+
+/* 3D Perspective Vertical Elevation Rail */
+.spatial-rail-stage {
+  perspective: 900px;
+}
+
+.spatial-rail {
+  transform: rotateY(-16deg) translateZ(0);
+  transform-origin: right center;
+  transform-style: preserve-3d;
+  transition:
+    transform 380ms var(--ease-arch),
+    background-color 240ms var(--ease-arch),
+    border-color 240ms var(--ease-arch),
+    padding 240ms var(--ease-arch);
+}
+
+.spatial-rail-stage:hover .spatial-rail,
+.spatial-rail-stage:focus-within .spatial-rail {
+  transform: rotateY(0deg) translateZ(12px);
+}
+
+/* Real-time Camera-Synced 3D View Cube Gizmo */
+.view-cube-scene {
+  width: 54px;
+  height: 54px;
+  perspective: 260px;
+  transition: transform 320ms var(--ease-arch);
+}
+
+.view-cube-scene:hover {
+  transform: scale(1.07);
+}
+
+.view-cube {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.view-cube-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--limestone);
+  background-color: #151613;
+  border: 1px solid rgba(242, 237, 228, 0.24);
+  backface-visibility: visible;
+  cursor: pointer;
+  transition:
+    background-color 200ms var(--ease-arch),
+    border-color 200ms var(--ease-arch),
+    color 200ms var(--ease-arch);
+}
+
+.view-cube-face:hover {
+  background-color: var(--bronze);
+  border-color: var(--bronze-bright);
+  color: var(--basalt);
+}
+
+.view-cube-face--front {
+  transform: translateZ(27px);
+}
+.view-cube-face--back {
+  transform: rotateY(180deg) translateZ(27px);
+}
+.view-cube-face--right {
+  transform: rotateY(90deg) translateZ(27px);
+}
+.view-cube-face--left {
+  transform: rotateY(-90deg) translateZ(27px);
+}
+.view-cube-face--top {
+  transform: rotateX(90deg) translateZ(27px);
+}
+.view-cube-face--bottom {
+  transform: rotateX(-90deg) translateZ(27px);
+}
+
+/* 3D Spatial Reticle Pulse */
+@keyframes beacon-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.72;
+  }
+  70% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.beacon-pulse::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border: 1px solid rgba(184, 132, 76, 0.72);
+  animation: beacon-ring 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes scroll-cue-pulse {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(220%);
+  }
+}
+
+.scroll-cue-line {
+  animation: scroll-cue-pulse 1.9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue-line,
+  .beacon-pulse::after {
+    animation: none;
+  }
+  .btn-primary,
+  .btn-dark,
+  .btn-outline,
+  .btn-outline-light,
+  .row-interactive,
+  .view-cube-scene {
+    transition: none;
+  }
+}
+
+/* Refined hairline scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--basalt);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(184, 132, 76, 0.45);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(184, 132, 76, 0.8);
+}
